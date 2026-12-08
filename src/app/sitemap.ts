@@ -1,13 +1,15 @@
-export default async function sitemap() {
-  let blogs = [
-    // get post slugs from remote
-  ].map((post: { slug: string; metadata: { publishedAt: string } }) => ({
-    url: `https://magnificsoftware.com/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
+import type { MetadataRoute } from "next";
+import { getBlogPosts } from "@/db/blog";
+import { BASE_URL } from "@/lib/constants";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogs = (await getBlogPosts()).map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: post.metadata.publish_date,
   }));
 
-  let routes = ["", "/blog", "/guestbook", "/uses", "/work"].map((route) => ({
-    url: `https://magnificsoftware.com${route}`,
+  const routes = ["", "/blog", "/guestbook", "/work"].map((route) => ({
+    url: `${BASE_URL}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));
 

@@ -29,8 +29,9 @@ export default function Home() {
       </h1>
       <LinksNavBar />
       <p className="prose prose-neutral dark:prose-invert">
-        I&apos;m a <b>software engineer</b> who builds SDKs, developer tools,
-        verification infrastructure, and production applications. I care about
+        I&apos;m a <b>full-stack software engineer</b> who builds platforms, AI
+        agent workflows, SDKs, and developer tools, from the database to the
+        UI. I care about
         clear APIs, dependable systems, and making difficult technology easier
         for other developers to use. My work has supported more than five
         million verifications and applications with over 850,000 combined
@@ -40,7 +41,7 @@ export default function Home() {
       <p className="prose prose-neutral dark:prose-invert">
         {`I currently `}
         <Link href="/work">work</Link>
-        {` on verification clients, native and cross-platform SDKs, developer tooling, and authenticated-data verification for `}
+        {` on full-stack platforms, AI-driven verification workflows, SDKs, and developer tooling for `}
         <span className="not-prose">
           <AltBadge href="https://reclaimprotocol.org/">
             <Image

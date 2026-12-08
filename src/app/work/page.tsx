@@ -8,7 +8,7 @@ import reclaimPng from "public/images/reclaim.png";
 export const metadata = {
   title: "Work",
   description:
-    "My work across verification infrastructure, SDKs, developer tooling, mobile applications, and production systems.",
+    "My work across full-stack platforms, AI agents, verification infrastructure, SDKs, and production systems.",
 };
 
 export default function WorkPage() {
@@ -17,10 +17,11 @@ export default function WorkPage() {
       <h1 className="font-medium text-2xl mb-8 tracking-tighter">My Work</h1>
       <div className="prose prose-neutral dark:prose-invert">
         <p>
-          I build developer-facing products and production systems across SDKs,
-          mobile platforms, APIs, infrastructure, and the web. My recent work
-          focuses on authenticated-data verification: making complex protocol
-          and cryptographic systems reliable and approachable for developers.
+          I build full-stack products and production systems, from data
+          models and APIs to the UI, plus the SDKs and developer tools around
+          them. My recent work focuses on AI agents and authenticated-data
+          verification: making complex protocol and cryptographic systems
+          secure, observable, and approachable for developers.
         </p>
 
         <h2 className="font-medium text-xl mt-8 mb-1 tracking-tighter">
@@ -28,8 +29,14 @@ export default function WorkPage() {
         </h2>
         <ul>
           <li>
-            Supported <b>more than five million verifications</b> across a wide
-            range of Reclaim Protocol customer use cases.
+            Helped grow Reclaim Protocol&apos;s <b>annual revenue to $2M+</b> in
+            2026 through customer integrations, on a platform that has
+            processed <b>more than five million verifications</b>.
+          </li>
+          <li>
+            Shipped Reclaim&apos;s next-generation developer tooling: a
+            self-serve platform, an MCP server for AI coding agents, and
+            usage-based billing for faster integrations.
           </li>
           <li>
             Shipped OTT applications with <b>850,000+ combined downloads</b>,
@@ -75,44 +82,57 @@ export default function WorkPage() {
           </p>
           <ul>
             <li>
+              Co author of Reclaim Builder, a full-stack TypeScript,
+              Node.js, and PostgreSQL platform: an OpenAPI-first REST contract
+              with generated clients and agent tools, typed SQL and migrations,
+              a server-rendered UI, and deployment to AWS ECS and RDS.
+            </li>
+            <li>
+              Designed agentic verification workflows that turn a
+              natural-language claim into a working verification, with
+              deterministic prompt rejection, host allow-lists, approvals
+              bound to exact prompts, untrusted-tool-data handling, and
+              personal-data masking before any model call.
+            </li>
+            <li>
+              Built organization-scoped authorization, OAuth and email-OTP
+              sign-in, hashed API tokens, AES-GCM secret storage, signed
+              service tokens, encrypted callbacks, and log redaction.
+            </li>
+            <li>
+              Built resilient async processing: Postgres-backed job queues with
+              retries and idempotent handlers, webhook delivery with a
+              dead-letter queue, idempotent billing webhooks, rate limiting,
+              and caching. Instrumented it with OpenTelemetry traces,
+              Prometheus metrics, audit events, and health checks.
+            </li>
+            <li>
+              Shipped <code>@reclaimprotocol/agent</code>, a public MCP server
+              generated from the OpenAPI spec that lets AI coding agents author,
+              test, and publish verifications without handling raw secrets.
+            </li>
+            <li>
+              Built <code>@reclaimprotocol/design</code>, Reclaim&apos;s design
+              system library of design tokens, CSS components, custom elements,
+              and icons, adopted across Reclaim&apos;s products and internal
+              tools.
+            </li>
+            <li>
               Lead native and cross-platform SDK development across the Flutter
-              in-app SDK, Android/iOS add-to-app modules, verifier app,
-              browser-extension SDK, JavaScript SDK, portal, backend services,
-              and TEE integrations.
+              in-app SDK and its Android, iOS, React Native, Capacitor, and
+              Flutter distributions, the verifier App Clip, and the JavaScript
+              and browser-extension SDKs, including versioned verification
+              sessions, client capability negotiation, and proof delivery.
             </li>
             <li>
-              Designed and shipped versioned verification sessions spanning
-              OpenAPI contracts, claimant links, client capabilities,
-              callbacks, analytics events, proof delivery, feature flags, and
-              compatibility across multiple verification clients.
-            </li>
-            <li>
-              Built developer tooling that turns captured authenticated HTTP
-              traffic into reusable verification strategies through request
-              discovery, constraint analysis, extraction validation, proof
-              execution, publishing, and agent-facing documentation.
-            </li>
-            <li>
-              Implemented AI-assisted verification infrastructure with
-              autonomous browser workflows, isolated secret handling,
-              interchangeable model adapters, progress reporting, proof
-              validation, and publish-on-success behavior.
+              Maintained the Flutter TEE operator plugin, which runs
+              Reclaim&apos;s protocol through a Go library over FFI, shipping
+              native libraries through Dart build hooks with a smaller native
+              footprint.
             </li>
             <li>
               Conduct authorized black-box protocol research on mobile and web
-              applications, identifying authenticated API flows and building
-              CLI prototypes that produce zkTLS-backed verification proofs.
-            </li>
-            <li>
-              Helped build Reclaim Builder across discovery and verification
-              UX, APIs, PostgreSQL data models, authentication, billing and
-              usage metering, generated SDK contracts, deployment, automated
-              tests, and operational documentation.
-            </li>
-            <li>
-              Hardened verification behavior with typed feature configuration,
-              client capability reporting, deep links and deferred installs,
-              diagnostics redaction, and integration and end-to-end tests.
+              applications to prototype zkTLS-backed verification.
             </li>
           </ul>
         </WorkExperienceSection>
@@ -275,23 +295,22 @@ export default function WorkPage() {
         </p>
         <ul>
           <li>
-            <b>Ink manufacturing and resource-planning platform:</b> a
-            production TypeScript and PostgreSQL monorepo for inventory,
-            purchasing, production runs, reconciliation, precision-safe stock
-            accounting, analytics, typed SQL, and operational tooling.
+            <b>Manufacturing operations platform:</b> live in production for a
+            manufacturer, covering inventory, purchasing, production runs,
+            batch traceability, sales, returns, and reconciliation on a
+            double-entry stock ledger enforced in PostgreSQL. I&apos;m now
+            developing it into a white-label product for more manufacturers.
           </li>
           <li>
-            <a href="https://thaathayyaillu.com/"><b>Thaathayya Illu:</b></a>{" "}
-            a production hospitality booking system with React, Node.js,
-            PostgreSQL, Razorpay payments, authentication, availability
-            management, admin workflows, notifications, rate limiting, and
-            cloud file storage.
+            <b>Hospitality booking system:</b> a production platform with
+            React, Node.js, PostgreSQL, online payments, authentication,
+            availability management, admin workflows, notifications, and rate
+            limiting.
           </li>
           <li>
-            <a href="https://alinelife.com/"><b>Aline:</b></a> a production
-            physiotherapy platform with a patient website, staff console, Go
-            API, PostgreSQL, Firebase authentication and hosting, Google Cloud
-            deployment, generated API clients, and care-management workflows.
+            <b>Physiotherapy care platform:</b> a production patient website
+            and staff console with a Go API, PostgreSQL, Firebase
+            authentication, Google Cloud deployment, and generated API clients.
           </li>
         </ul>
 
