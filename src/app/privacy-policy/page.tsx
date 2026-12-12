@@ -530,7 +530,7 @@ export default function PrivacyPolicyPage() {
             us:
           </p>
           <ul>
-            <li>By email: hello@mushaheed.me</li>
+            <li>By email: mushaheed.syed@proton.me</li>
           </ul>
         </div>
       </section>

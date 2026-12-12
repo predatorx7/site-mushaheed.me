@@ -17,11 +17,11 @@ export const metadata: Metadata = {
     template: "%s | Mushaheed Syed",
   },
   description:
-    "Senior software engineer building SDKs, developer tooling, verification infrastructure, and production applications.",
+    "Senior full-stack and cross-platform app engineer building platforms, mobile apps, SDKs, developer tooling, and verification infrastructure.",
   openGraph: {
     title: "Mushaheed Syed",
     description:
-      "Senior software engineer building SDKs, developer tooling, verification infrastructure, and production applications.",
+      "Senior full-stack and cross-platform app engineer building platforms, mobile apps, SDKs, developer tooling, and verification infrastructure.",
     url: "https://mushaheed.me",
     siteName: "Mushaheed Syed",
     locale: "en_US",

@@ -17,7 +17,7 @@ export type LinkData = {
 export const links: LinkData[] = [
   {
     title: "Email",
-    url: "mailto:hello@mushaheed.me",
+    url: "mailto:mushaheed.syed@proton.me",
     icon: EmailIcon,
   },
   {

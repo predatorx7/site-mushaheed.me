@@ -8,7 +8,7 @@ import reclaimPng from "public/images/reclaim.png";
 export const metadata = {
   title: "Work",
   description:
-    "My work across full-stack platforms, AI agents, verification infrastructure, SDKs, and production systems.",
+    "My work across full-stack platforms, cross-platform apps, AI agents, verification infrastructure, SDKs, and production systems.",
 };
 
 export default function WorkPage() {
@@ -17,9 +17,9 @@ export default function WorkPage() {
       <h1 className="font-medium text-2xl mb-8 tracking-tighter">My Work</h1>
       <div className="prose prose-neutral dark:prose-invert">
         <p>
-          I build full-stack products and production systems, from data
-          models and APIs to the UI, plus the SDKs and developer tools around
-          them. My recent work focuses on AI agents and authenticated-data
+          I build full-stack products, from data models and APIs to the UI,
+          and cross-platform apps for Android and iOS, plus the SDKs and
+          developer tools around them. My recent work focuses on AI agents and authenticated-data
           verification: making complex protocol and cryptographic systems
           secure, observable, and approachable for developers.
         </p>
@@ -44,9 +44,8 @@ export default function WorkPage() {
             crash-free users.
           </li>
           <li>
-            Built a hospitality booking system that surpassed{" "}
-            <b>₹753,000 in net revenue within two months</b> of launching for a
-            single property.
+            Built a hospitality booking system as a personal project that
+            processed <b>₹753,000 in bookings within two months</b> of launch.
           </li>
           <li>
             Contributed to Google&apos;s Flutter and Dart repositories, with work
@@ -284,31 +283,30 @@ export default function WorkPage() {
 
         <hr className="my-6 border-neutral-100 dark:border-neutral-800" />
         <h2 className="font-medium text-xl mb-1 tracking-tighter">
-          Side projects
+          Personal projects
         </h2>
         <p className="text-neutral-600 dark:text-neutral-400 text-sm">
-          Product engineering and operations
+          Product engineering
         </p>
         <p>
-          Alongside my primary role, I build and operate production products
-          for small businesses and specialist teams.
+          Projects I&apos;ve built to explore product ideas end to end, from
+          the data model to deployment.
         </p>
         <ul>
           <li>
-            <b>Manufacturing operations platform:</b> live in production for a
-            manufacturer, covering inventory, purchasing, production runs,
-            batch traceability, sales, returns, and reconciliation on a
-            double-entry stock ledger enforced in PostgreSQL. I&apos;m now
-            developing it into a white-label product for more manufacturers.
+            <b>Manufacturing operations platform:</b> inventory, purchasing,
+            production runs, batch traceability, sales, returns, and
+            reconciliation on a double-entry stock ledger enforced in
+            PostgreSQL, built with TypeScript, Express, and htmx.
           </li>
           <li>
-            <b>Hospitality booking system:</b> a production platform with
+            <b>Hospitality booking system:</b> a platform with
             React, Node.js, PostgreSQL, online payments, authentication,
             availability management, admin workflows, notifications, and rate
             limiting.
           </li>
           <li>
-            <b>Physiotherapy care platform:</b> a production patient website
+            <b>Physiotherapy care platform:</b> a patient website
             and staff console with a Go API, PostgreSQL, Firebase
             authentication, Google Cloud deployment, and generated API clients.
           </li>

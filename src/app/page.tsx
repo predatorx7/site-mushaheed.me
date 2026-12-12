@@ -29,9 +29,10 @@ export default function Home() {
       </h1>
       <LinksNavBar />
       <p className="prose prose-neutral dark:prose-invert">
-        I&apos;m a <b>full-stack software engineer</b> who builds platforms, AI
-        agent workflows, SDKs, and developer tools, from the database to the
-        UI. I care about
+        I&apos;m a <b>full-stack</b> and <b>cross-platform app</b> engineer. I
+        build web platforms from the database to the UI, mobile apps for
+        Android and iOS with Flutter, and the AI agent workflows, SDKs, and
+        developer tools around them. I care about
         clear APIs, dependable systems, and making difficult technology easier
         for other developers to use. My work has supported more than five
         million verifications and applications with over 850,000 combined
@@ -41,7 +42,7 @@ export default function Home() {
       <p className="prose prose-neutral dark:prose-invert">
         {`I currently `}
         <Link href="/work">work</Link>
-        {` on full-stack platforms, AI-driven verification workflows, SDKs, and developer tooling for `}
+        {` on full-stack platforms, cross-platform SDKs and apps, AI-driven verification workflows, and developer tooling for `}
         <span className="not-prose">
           <AltBadge href="https://reclaimprotocol.org/">
             <Image
