@@ -105,6 +105,44 @@ final settings = InAppWebViewSettings(
 me". It doesn't make the renderer unkillable (nothing does), but it stops it
 being the first in line.
 
+### What priority doesn't fix: hidden pages get slow timers
+
+Keeping the renderer alive isn't the same as keeping it fast. Android's WebView
+is built on Chromium, and to Chromium a WebView nobody can see is a **hidden
+page**. Hidden pages get their JavaScript timers throttled, to save battery.
+The Chrome team describes the rules in
+[Heavy throttling of chained JS timers beginning in Chrome 88](https://developer.chrome.com/blog/timer-throttling-in-chrome-88):
+
+- **As soon as a page is hidden**, its timers are checked at most **once per
+  second**. A `setTimeout` of 50 ms may fire up to a second late.
+- **After five minutes hidden**, "chained" timers are checked only **once per
+  minute**. A chained timer is one set from inside another timer's callback,
+  such as a polling loop or a `setInterval`. This stage applies when the chain
+  is at least five timers long, the page has been silent for 30 seconds, and it
+  isn't using WebRTC.
+
+That matters, because JavaScript leans on timers for retries, timeouts and
+keep-alive messages, and our protocol client is no exception. In practice we
+saw it: a hidden WebView left alone for three to five minutes became very slow,
+or seemed to stop entirely, even though its renderer was alive.
+
+Renderer priority doesn't change any of this. It decides which process Android
+keeps; timer throttling happens inside the page. One more thing to watch out
+for: Android's `WebView.pauseTimers()` pauses JavaScript timers for **every**
+WebView in the app. If the host app calls it, for example when it goes to the
+background, it pauses ours too.
+
+The Chrome team's advice is to rely on events (WebSockets, observers, push
+messages) instead of polling with timers. We can't rewrite every library we
+depend on, so the health checks in section 4 do the rest: a client is retired
+before it reaches the five-minute mark, and a client that has become slow is
+caught and replaced.
+
+I'm describing what Chrome documents and what we saw on real phones. The exact
+behaviour can change between WebView versions (desktop Chrome, for example, has
+proposed starting the heavier stage after just 10 seconds for some pages), so
+don't build on the five minutes.
+
 ## 3. Use as few WebViews as possible
 
 Every WebView is a full browser engine in memory. Our first design kept a pool
@@ -183,7 +221,9 @@ bool get isFaulty => notRespondingCount > 6;
 **An age limit.** A WebView that has been alive for a long time is more likely to
 be in a bad state: leaked listeners, a page that failed in the background, a
 renderer the OS has deprioritised. So any client older than **three minutes** is
-replaced before it's used. A fresh hidden WebView costs a second or two to start;
+replaced before it's used. That also keeps every client well clear of the
+five-minute point where Chromium starts checking a hidden page's chained timers
+only once a minute (see section 2). A fresh hidden WebView costs a second or two to start;
 a stuck one costs the whole verification.
 
 Together these turned "the spinner never stops" into "one slow request, then a
