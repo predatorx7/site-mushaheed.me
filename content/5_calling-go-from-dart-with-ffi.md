@@ -1,6 +1,6 @@
 ---
 title: "Calling Go from Dart: cgo, Dart FFI and ffigen"
-publish_date: 2026-12-13T09:00:00
+publish_date: 2026-10-15T09:00:00
 summary: "Part 1 of a series on running a Go library inside Flutter apps. How a Go function becomes a C function, how Dart calls it with FFI, how ffigen writes the bindings for you, and the rules for memory, errors and panics at the boundary."
 tags: ["go", "dart", "flutter", "ffi", "cgo"]
 ---
@@ -15,10 +15,94 @@ _Part 1 of **Running Go inside Flutter apps**:_
 
 ---
 
+**In short**
+
+- **Problem:** A Flutter app needs to call cryptography written in Go.
+- **Approach:** Go exports its functions as C with cgo, Dart calls them directly with FFI, and ffigen writes the Dart bindings.
+- **Lesson:** Decide up front who frees each piece of memory, and how errors and panics cross the boundary.
+
+## Why this series
+
 At Reclaim Protocol, our SDK proves facts about a user's web accounts without
 revealing the rest of their data. The cryptography behind it (zero-knowledge
-proofs and a TEE + MPC protocol) is written in Go. Our Flutter SDK runs that Go
-code directly on the phone.
+proofs and a TEE + MPC protocol) is written in Go. Our customers build apps in
+Flutter, native iOS, native Android and React Native, and every one of those
+SDKs needs the same cryptography. Rewriting it in Dart, Swift and Kotlin, and
+keeping three copies correct, was never an option. So our Flutter SDK runs the
+Go code directly on the phone.
+
+There's good documentation for each piece of that on its own: cgo, Dart FFI,
+isolates, Xcode. What's hard to find is how they fit together in a real app, and
+that's where our problems were. Memory crossing between two languages, slow
+calls freezing the UI, Go needing to call back into Dart, and binaries that work
+in development but break in an App Store build. These posts are what I wish I'd
+had when I started, and they apply to any Go, C or Rust library you want inside a
+Flutter app, not just ours.
+
+### The cryptography, in plain words
+
+You don't need to understand the cryptography to follow this series, but the
+same few words come up again and again. Here they are with everyday analogies.
+
+> **A note on what I know.** I work on the app side: getting this cryptography
+> to run on phones quickly and without crashing. I'm not a cryptographer. These
+> analogies are simplified pictures to help you follow along, not precise
+> definitions, and some details are surely lost. For the real thing, see
+> [Reclaim's documentation](https://docs.reclaimprotocol.org) and the open-source
+> [reclaim-tee](https://github.com/reclaimprotocol/reclaim-tee) protocol.
+
+- **Zero-knowledge proof.** A way to prove something is true without showing
+  why. Imagine proving you found Waldo by putting a large sheet with a small hole
+  over the page: the other person sees Waldo through the hole, but not where on
+  the page he is. In our case, the user proves "this is what the website sent
+  me" while revealing only the part they choose to share.
+- **Circuit.** A zero-knowledge proof can't run normal code. The calculation
+  has to be written in advance as a fixed network of tiny math steps, like a
+  recipe built into a machine. We need a circuit for each of the three
+  encryption methods websites commonly use, plus an OPRF version of each (see
+  below), which makes six.
+- **Proving key.** The large, pre-made setup file that a circuit needs before it
+  can prove anything, a bit like a machine's precise mould. Circuits and proving
+  keys are big, which is why the SDK downloads them only when needed.
+- **Attestor.** An independent witness, like a notary. While the user logs in,
+  the encrypted traffic to the website passes through it. It can't read that
+  traffic, but because it saw it pass, it can sign a statement that the proof
+  matches what the website really sent.
+- **TEE (Trusted Execution Environment).** A sealed room inside a server that
+  even the server's owner can't look into, with a certificate saying exactly
+  which program is running inside.
+- **MPC (Multi-Party Computation).** Several parties compute a result together
+  while each holds only part of the secret, like two people each holding half of
+  a torn map. Our TEE mode splits the work between two TEEs, so neither sees the
+  whole request and response.
+- **OPRF (Oblivious Pseudo-Random Function).** A fingerprint machine that a
+  server runs blind. You put a value in a sealed envelope (say, a phone number)
+  and get back its fingerprint. The same value always gives the same
+  fingerprint, so an app can recognise it later, but the server never sees the
+  value. Unlike a normal hash, nobody can work out the value by trying every
+  phone number, because making a fingerprint needs the server's secret key.
+
+### How the parts fit together
+
+Each part solves one problem, and each depends on the one before it:
+
+1. **Calling Go from Dart** (this post). The bridge itself: how a Go function
+   becomes a C function, and how Dart calls it. Everything else builds on this.
+2. **Building and shipping.** A bridge is useless until the right binary is
+   inside every app, for every phone CPU and simulator. This is where most of the
+   real-world breakage happens.
+3. **WorkerManager.** A proof takes seconds, and a direct FFI call blocks the
+   thread it runs on. This part keeps that work off the UI thread, so the app
+   stays smooth while Go is busy.
+4. **Letting Go call back into Dart.** The library also needs things from the
+   app: logs, proving keys loaded on demand, and networking on iOS. This part
+   makes the bridge two-way.
+5. **Shipping a Go library inside a Flutter app.** All four pieces together in
+   production, including loading proving keys only when needed and an iOS crash
+   that only appeared after an App Store build.
+
+You can read any part on its own, but in order, each one answers the question
+the previous one leaves open.
 
 This first post covers the foundation: how Dart code calls a Go function at
 all.

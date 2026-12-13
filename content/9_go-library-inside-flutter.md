@@ -1,11 +1,11 @@
 ---
 title: "Shipping a Go library inside a Flutter app: putting it together, and a crash that only happened on TestFlight"
-publish_date: 2026-12-13T13:00:00
+publish_date: 2026-11-12T09:00:00
 summary: "Part 5 of a series on running a Go library inside Flutter apps. How the pieces fit together in Reclaim's Flutter SDK, how proving keys load lazily without blocking the UI, and the three fixes it took to stop iOS App Store builds from crashing."
 tags: ["flutter", "dart", "go", "ffi", "ios", "android", "mobile"]
 ---
 
-_Part 5 of **Running Go inside Flutter apps**:_
+_Part 5 of **Running Go inside Flutter apps** ([why this series](/blog/5_calling-go-from-dart-with-ffi#why-this-series)):_
 
 1. [Calling Go from Dart: cgo, Dart FFI and ffigen](/blog/5_calling-go-from-dart-with-ffi)
 2. [Building Go for Android and iOS, and shipping it with Dart build hooks](/blog/6_building-go-for-mobile-with-dart-build-hooks)
@@ -14,6 +14,12 @@ _Part 5 of **Running Go inside Flutter apps**:_
 5. **Shipping a Go library inside a Flutter app** (this post)
 
 ---
+
+**In short**
+
+- **Problem:** All the pieces from parts 1 to 4, working together in a production app.
+- **Approach:** Proving keys load only when needed, and an iOS crash that only appeared in App Store builds is fixed by shipping our own dynamic library.
+- **Lesson:** Test the build your users get, not only the one you debug.
 
 At Reclaim Protocol, our SDK lets an app prove something about a user's
 account on a website (for example, "this person is a verified seller") without

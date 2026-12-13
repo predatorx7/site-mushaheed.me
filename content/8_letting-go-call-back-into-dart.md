@@ -1,11 +1,11 @@
 ---
 title: "Letting Go call back into Dart: NativeCallable, request IDs and a C API that never blocks"
-publish_date: 2026-12-13T12:00:00
+publish_date: 2026-11-05T09:00:00
 summary: "Part 4 of a series on running a Go library inside Flutter apps. Dart's NativeCallable.listener lets any thread call into Dart, but only with no return value. Here's how I changed our Go library's C API so Go can still ask Dart for answers (proving keys, network reads, connections) using request IDs, channels and completion functions."
 tags: ["go", "dart", "flutter", "ffi", "cgo", "concurrency"]
 ---
 
-_Part 4 of **Running Go inside Flutter apps**:_
+_Part 4 of **Running Go inside Flutter apps** ([why this series](/blog/5_calling-go-from-dart-with-ffi#why-this-series)):_
 
 1. [Calling Go from Dart: cgo, Dart FFI and ffigen](/blog/5_calling-go-from-dart-with-ffi)
 2. [Building Go for Android and iOS, and shipping it with Dart build hooks](/blog/6_building-go-for-mobile-with-dart-build-hooks)
@@ -14,6 +14,12 @@ _Part 4 of **Running Go inside Flutter apps**:_
 5. [Shipping a Go library inside a Flutter app](/blog/9_go-library-inside-flutter)
 
 ---
+
+**In short**
+
+- **Problem:** Go needs answers from Dart, but the only Dart callback any thread can call can't return a value.
+- **Approach:** Request IDs and completion functions: Go asks, Dart answers later, and Go waits on a channel with a timeout.
+- **Lesson:** Turn one two-way call into two one-way calls.
 
 So far in this series, calls go one way: Dart calls Go. But our Go library
 sometimes needs to call Dart: for logs, for lazy loading of proving keys and for
@@ -90,6 +96,20 @@ typedef void (*native_write_cb_t)(int64_t req_id, native_conn_handle_t handle, c
 ```
 
 ### The Go side
+
+If you come from Dart, two Go features do the waiting here:
+
+- A **channel** (`chan`) is a pipe between goroutines (Go's lightweight
+  threads). One side sends a value with `ch <- value`, the other receives it with
+  `<-ch`, and the receiver blocks until a value arrives. Used once, a channel
+  works much like a Dart `Completer`: the sender completes it, the receiver
+  awaits it.
+- **`select`** waits on several channels at once and continues with whichever
+  is ready first. With `time.After`, a channel that receives a value after a
+  delay, it becomes "wait for the result, or give up after 35 seconds".
+
+A **buffered** channel (`make(chan T, 1)`) can hold one value even when nobody
+is receiving yet, so the sender doesn't have to wait.
 
 A small registry maps request IDs to channels:
 

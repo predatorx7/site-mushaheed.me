@@ -1,17 +1,23 @@
 ---
 title: "javascript_flutter: running JavaScript in Flutter without a WebView"
-publish_date: 2026-12-13T16:00:00
+publish_date: 2026-12-03T09:00:00
 summary: "Why I wrote and published javascript_flutter, a Flutter plugin that runs JavaScript on the phone's built-in engines (Android's JavaScriptSandbox and Apple's JavaScriptCore) instead of a hidden WebView, how it works on each platform, the design decisions behind it, and how we tried it as a WebView replacement inside Reclaim's SDK."
 tags: ["flutter", "javascript", "android", "ios", "open-source", "plugin"]
 ---
 
-_Part 3 of **Keeping a heavy Flutter SDK fast and alive**:_
+_Part 3 of **Keeping a heavy Flutter SDK fast and alive** ([why this series](/blog/10_managing-hidden-webviews-in-flutter#why-this-series)):_
 
 1. [Heavy work in hidden WebViews: pools, health checks and recovery](/blog/10_managing-hidden-webviews-in-flutter)
 2. [Avoiding out-of-memory kills and ANRs: loading circuits on demand](/blog/11_avoiding-oom-and-anr-in-flutter-sdk)
 3. **javascript_flutter: running JavaScript in Flutter without a WebView** (this post)
 
 ---
+
+**In short**
+
+- **Problem:** A WebView is a whole browser, just to run some JavaScript.
+- **Approach:** javascript_flutter, an open-source plugin that runs JavaScript on the phone's built-in engines.
+- **Lesson:** Separate the transport from the protocol, so you can swap one without the other.
 
 In [part 1](/blog/10_managing-hidden-webviews-in-flutter) our SDK runs a
 JavaScript protocol client inside **hidden WebViews**. It works, but a WebView is

@@ -1,17 +1,23 @@
 ---
 title: "Avoiding out-of-memory kills and ANRs in a Flutter SDK: loading circuits on demand"
-publish_date: 2026-12-13T15:00:00
+publish_date: 2026-11-26T09:00:00
 summary: "How Reclaim's Flutter SDK keeps memory and the UI thread under control while building zero-knowledge proofs on phones: loading proving circuits only when a verification needs them, timing that loading around the user, caching downloads per platform, and the surprising amount of memory and UI time that logging was costing us."
 tags: ["flutter", "performance", "memory", "mobile", "android", "ios"]
 ---
 
-_Part 2 of **Keeping a heavy Flutter SDK fast and alive**:_
+_Part 2 of **Keeping a heavy Flutter SDK fast and alive** ([why this series](/blog/10_managing-hidden-webviews-in-flutter#why-this-series)):_
 
 1. [Heavy work in hidden WebViews: pools, health checks and recovery](/blog/10_managing-hidden-webviews-in-flutter)
 2. **Avoiding out-of-memory kills and ANRs: loading circuits on demand** (this post)
 3. [javascript_flutter: running JavaScript in Flutter without a WebView](/blog/12_running-javascript-in-flutter-without-a-webview)
 
 ---
+
+**In short**
+
+- **Problem:** Our SDK runs inside other apps, often on low-end phones, and proving circuits and even logs cost memory and UI time.
+- **Approach:** Load circuits only when needed, at moments the user won't notice, cache downloads well, and fix the logging.
+- **Lesson:** Load less, load later, and look for costs in unexpected places.
 
 Our SDK runs inside other companies' apps. That changes the rules: we don't own
 the memory budget, the user may be on an old, low-end phone, and if we freeze

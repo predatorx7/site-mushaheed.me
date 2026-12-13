@@ -1,11 +1,11 @@
 ---
 title: "Building Go for Android and iOS, and shipping it with Dart build hooks"
-publish_date: 2026-12-13T10:00:00
+publish_date: 2026-10-22T09:00:00
 summary: "Part 2 of a series on running a Go library inside Flutter apps. Cross-compiling Go with cgo for every phone CPU, the iOS limitation that Go can't build a shared library, keeping the binary small, and using Dart native assets so the right library lands in every app build."
 tags: ["go", "flutter", "dart", "ios", "android", "build"]
 ---
 
-_Part 2 of **Running Go inside Flutter apps**:_
+_Part 2 of **Running Go inside Flutter apps** ([why this series](/blog/5_calling-go-from-dart-with-ffi#why-this-series)):_
 
 1. [Calling Go from Dart: cgo, Dart FFI and ffigen](/blog/5_calling-go-from-dart-with-ffi)
 2. **Building Go for Android and iOS, and shipping it with Dart build hooks** (this post)
@@ -14,6 +14,12 @@ _Part 2 of **Running Go inside Flutter apps**:_
 5. [Shipping a Go library inside a Flutter app](/blog/9_go-library-inside-flutter)
 
 ---
+
+**In short**
+
+- **Problem:** One Go library has to become two Android and three iOS binaries, and reach every app that uses the plugin.
+- **Approach:** Cross-compile with the Android NDK and Xcode, then ship the binaries with Dart build hooks instead of Gradle and CocoaPods.
+- **Lesson:** Let the build hook own the binary end to end.
 
 [Part 1](/blog/5_calling-go-from-dart-with-ffi) showed how Dart calls a Go
 function once Go has been built as a C library. On a laptop, that's one

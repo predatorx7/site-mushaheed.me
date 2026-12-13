@@ -1,11 +1,11 @@
 ---
 title: "WorkerManager: long-lived background workers for Flutter, built on isolates"
-publish_date: 2026-12-13T11:00:00
+publish_date: 2026-10-29T09:00:00
 summary: "Part 3 of a series on running a Go library inside Flutter apps. Why Isolate.run and compute weren't enough for our Flutter SDK, and how a small WorkerManager gives us long-lived background isolates that keep state, handle many requests at once, forward logs, use platform channels and talk back to the main isolate."
 tags: ["flutter", "dart", "isolates", "concurrency", "mobile"]
 ---
 
-_Part 3 of **Running Go inside Flutter apps**:_
+_Part 3 of **Running Go inside Flutter apps** ([why this series](/blog/5_calling-go-from-dart-with-ffi#why-this-series)):_
 
 1. [Calling Go from Dart: cgo, Dart FFI and ffigen](/blog/5_calling-go-from-dart-with-ffi)
 2. [Building Go for Android and iOS, and shipping it with Dart build hooks](/blog/6_building-go-for-mobile-with-dart-build-hooks)
@@ -14,6 +14,12 @@ _Part 3 of **Running Go inside Flutter apps**:_
 5. [Shipping a Go library inside a Flutter app](/blog/9_go-library-inside-flutter)
 
 ---
+
+**In short**
+
+- **Problem:** Go calls take seconds and block the thread they run on, and `compute` starts from scratch every time.
+- **Approach:** WorkerManager: long-lived background isolates with a small message protocol.
+- **Lesson:** Keep expensive state warm in a worker you control.
 
 In [part 2](/blog/6_building-go-for-mobile-with-dart-build-hooks) the Go
 library made it into the app, and Dart can call it. But every call is

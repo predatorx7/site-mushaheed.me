@@ -1,6 +1,6 @@
 ---
 title: "Heavy work in hidden WebViews: pools, health checks and recovery in a Flutter SDK"
-publish_date: 2026-12-13T14:00:00
+publish_date: 2026-11-19T09:00:00
 summary: "How Reclaim's Flutter SDK runs a JavaScript protocol client in hidden WebViews while the user logs in through a visible one: handing heavy cryptography to native code, keeping fewer WebViews alive, detecting stuck ones, replacing them before use, surviving the OS killing a renderer, and telling the user when nothing is happening."
 tags: ["flutter", "webview", "mobile", "reliability", "android", "ios"]
 ---
@@ -12,6 +12,36 @@ _Part 1 of **Keeping a heavy Flutter SDK fast and alive**:_
 3. [javascript_flutter: running JavaScript in Flutter without a WebView](/blog/12_running-javascript-in-flutter-without-a-webview)
 
 ---
+
+**In short**
+
+- **Problem:** Our protocol client runs in hidden WebViews, and WebViews can hang or die without warning.
+- **Approach:** A small pool, health checks, an age limit, rebuilding when the renderer dies, and a watchdog.
+- **Lesson:** Assume background WebViews will fail, and make recovery automatic.
+
+## Why this series
+
+A verification in our SDK does some of the heaviest work a phone app can do: a
+visible website, a protocol client running in the background, and
+zero-knowledge proofs, all at the same time. And it does it as a guest inside
+someone else's app, on whatever phone their users have. When it goes wrong, the
+customer's app is the one that freezes or crashes.
+
+If words like *attestor*, *circuit* or *TEE* are new to you, there's a short
+[plain-words guide with analogies](/blog/5_calling-go-from-dart-with-ffi#the-cryptography-in-plain-words)
+in another series.
+
+This series is about doing that work without the user or the host app paying
+for it:
+
+1. **Hidden WebViews** (this post). Running the protocol client in background
+   WebViews, and keeping them healthy: pools, health checks and recovery when
+   one dies.
+2. **Avoiding out-of-memory kills and ANRs.** Loading proving circuits only when
+   a verification needs them, at moments the user won't notice, plus caching and
+   the surprising cost of logging.
+3. **javascript_flutter.** Asking whether the protocol client needs a WebView at
+   all, and the open-source plugin I wrote to run JavaScript without one.
 
 Reclaim's in-app SDK lets an app verify something about a user's account on a
 website, such as their order history or their rating as a seller, without the
