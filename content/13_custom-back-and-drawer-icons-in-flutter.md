@@ -85,7 +85,12 @@ It started as `ActionButtonIconsData` and changed shape during review. It became
 built. It was merged in February 2023 and shipped in **Flutter 3.10** in May
 2023. It's listed in the
 [Flutter 3.10 release notes](https://docs.flutter.dev/release/release-notes/release-notes-3.10.0),
-which also welcomed me as a new contributor to the framework.
+which also welcomed me as a new contributor to the framework. A few months
+later, a small follow-up fix I made to `ActionIconTheme`
+([#126763](https://github.com/flutter/flutter/pull/126763), reviewed by Hans
+Muller and Taha Tesser) was featured in the Flutter framework team's
+[Notable Commits](https://github.com/flutter/flutter/issues/121415#issuecomment-1452562375)
+for May 2023.
 
 I'm grateful to **Hans Muller**, who reviewed the pull request and helped shape
 the API through several rounds of feedback, and to **Casey Hillers**, who merged
