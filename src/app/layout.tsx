@@ -9,6 +9,7 @@ import { Navbar } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { BASE_URL } from "@/lib/constants";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { FirebaseAnalytics } from "@/components/firebase-analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -58,6 +59,7 @@ export default function RootLayout({
           <Footer author="Mushaheed Syed" />
         </main>
         <SpeedInsights />
+        <FirebaseAnalytics />
       </body>
     </html>
   );
