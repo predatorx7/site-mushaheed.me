@@ -21,6 +21,15 @@ _Part 4 of **Running Go inside Flutter apps** ([why this series](/blog/5_calling
 - **Approach:** Request IDs and completion functions: Go asks, Dart answers later, and Go waits on a channel with a timeout.
 - **Lesson:** Turn one two-way call into two one-way calls.
 
+**Why connect Go and Dart at all?** At Reclaim Protocol, a user taps "Verify"
+in a Flutter app, and the phone has to produce a zero-knowledge proof about
+their web account. That cryptography is written in Go, and the same Go code
+runs in our native iOS, Android and React Native SDKs too. Rewriting it in Dart
+would mean keeping a second copy of security-critical code correct forever. So
+the Flutter app calls the Go library directly, and the two languages have to
+talk inside one process. The same applies to any app that wants to reuse a Go,
+C or Rust library instead of rewriting it.
+
 So far in this series, calls go one way: Dart calls Go. But our Go library
 sometimes needs to call Dart: for logs, for lazy loading of proving keys and for
 networking on iOS. Getting that to work meant changing the Go library itself, in
@@ -284,3 +293,8 @@ only defines the C API; the platform code lives in one place.
 
 The [last part](/blog/9_go-library-inside-flutter) puts all the pieces
 together, and tells the story of an iOS crash that only happened on TestFlight.
+
+## Thanks
+
+Thanks to Brian Quinlan for reading this post and suggesting it open with
+why anyone would connect Go and Dart.

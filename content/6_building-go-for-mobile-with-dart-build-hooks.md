@@ -89,6 +89,13 @@ A few flags carry most of the weight:
 - **The minimum iOS version in `TARGET`** must be set explicitly. If you leave it
   out, clang uses the SDK's version, and the library refuses to load on older
   iOS versions your app still supports.
+- **Consider `-headerpad_max_install_names`.** When Flutter bundles the dylib
+  (more on that below), it wraps it in a framework and uses `install_name_tool`
+  to change its install name to a longer `@rpath/<name>.framework/<name>`. The
+  new name has to fit in the spare space in the library's header. Our device
+  library has plenty, but our arm64 simulator library has only 64 bytes spare,
+  and the rename uses 16 of them. It works today with little margin. This flag
+  reserves room for any name, so the rename can't fail later.
 
 We build this three times: device `arm64`, simulator `arm64` (Apple silicon
 Macs) and simulator `x86_64` (Intel Macs). Note that "arm64 device" and "arm64
@@ -266,7 +273,8 @@ up.
 
 - Android: `c-shared`, NDK clang per ABI, ship `arm64-v8a` and `x86_64`.
 - iOS: `c-archive`, then `clang -dynamiclib -force_load`. Build device, arm64
-  simulator and x86_64 simulator. Set the minimum iOS version explicitly.
+  simulator and x86_64 simulator. Set the minimum iOS version explicitly, and
+  consider `-headerpad_max_install_names`.
 - Always: `-trimpath -ldflags '-s -w'`, a `mobile` build tag, `strip` on iOS.
 - Ship through `hook/build.dart` with `DynamicLoadingBundled`, and warn instead
   of failing on unsupported targets.
@@ -275,3 +283,9 @@ up.
 Next: the library is in the app and Dart can call it, but each call blocks for
 seconds. [Part 3](/blog/7_flutter-background-workers-with-isolates) is about
 running those calls without freezing the UI.
+
+## Thanks
+
+Thanks to [Simon Binder](https://github.com/simolus3), author of drift and the
+sqlite3 Dart package, for reading this post and asking about
+`-headerpad_max_install_names`.
